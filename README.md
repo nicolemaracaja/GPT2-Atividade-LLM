@@ -477,23 +477,13 @@ Execute os comandos a partir da pasta raiz do repositório clonado.
 #### Modelo Vanilla
 
 ```python
-!python evaluate.py \
-    --modelo vanilla \
-    --texto dados/val.txt \
-    --tokenizer meu_tokenizador/tokenizer.json \
-    --checkpoint checkpoints/vanilla_otimizado_final.pt \
-    --batch-size 32
+!python evaluate.py --modelo vanilla
 ```
 
 #### Modelo RMSNorm
 
 ```python
-!python evaluate.py \
-    --modelo rmsnorm \
-    --texto dados/val.txt \
-    --tokenizer meu_tokenizador/tokenizer.json \
-    --checkpoint checkpoints/rmsnorm_otimizado_final.pt \
-    --batch-size 32
+!python evaluate.py --modelo rmsnorm
 ```
 
 ### Resultados esperados
@@ -522,28 +512,16 @@ Para localizar o arquivo, utilize:
 #### Modelo Vanilla
 
 ```python
-!python evaluate.py \
-    --modelo vanilla \
-    --texto /caminho/para/test.txt \
-    --tokenizer meu_tokenizador/tokenizer.json \
-    --checkpoint checkpoints/vanilla_otimizado_final.pt \
-    --batch-size 32
+!python evaluate.py --modelo vanilla --texto /caminho/para/test.txt
 ```
 
 #### Modelo RMSNorm
 
 ```python
-!python evaluate.py \
-    --modelo rmsnorm \
-    --texto /caminho/para/test.txt \
-    --tokenizer meu_tokenizador/tokenizer.json \
-    --checkpoint checkpoints/rmsnorm_otimizado_final.pt \
-    --batch-size 32
+!python evaluate.py --modelo rmsnorm --texto /caminho/para/test.txt
 ```
 
 Substitua `/caminho/para/test.txt` pelo caminho real do arquivo disponibilizado.
-
-Os dois modelos devem ser avaliados utilizando o mesmo conjunto de teste, garantindo condições comparáveis.
 
 ### 6. Formato do arquivo de teste
 
@@ -598,12 +576,7 @@ Quanto menor o BPB, melhor o desempenho do modelo nessa métrica.
 Caso o ambiente apresente limitações de memória, é possível reduzir o tamanho do lote utilizando o argumento `--batch-size`.
 
 ```python
-!python evaluate.py \
-    --modelo vanilla \
-    --texto dados/val.txt \
-    --tokenizer meu_tokenizador/tokenizer.json \
-    --checkpoint checkpoints/vanilla_otimizado_final.pt \
-    --batch-size 8
+!python evaluate.py --modelo vanilla --batch-size 8
 ```
 
 A redução do tamanho do lote não altera os pesos treinados nem as janelas avaliadas, embora possa influenciar o tempo de execução.
@@ -630,13 +603,8 @@ As seguintes estratégias de decodificação estão disponíveis:
 !python evaluate.py \
     --modo generate \
     --modelo vanilla \
-    --tokenizer meu_tokenizador/tokenizer.json \
-    --checkpoint checkpoints/vanilla_otimizado_final.pt \
     --prompt "Este trabalho tem como objetivo" \
-    --temperature 1.0 \
-    --top-k 50 \
-    --max-tokens 100 \
-    --seed 123
+    --top-k 50
 ```
 
 ### Geração com o modelo RMSNorm
@@ -645,14 +613,19 @@ As seguintes estratégias de decodificação estão disponíveis:
 !python evaluate.py \
     --modo generate \
     --modelo rmsnorm \
-    --tokenizer meu_tokenizador/tokenizer.json \
-    --checkpoint checkpoints/rmsnorm_otimizado_final.pt \
     --prompt "Este trabalho tem como objetivo" \
-    --temperature 1.0 \
-    --top-k 50 \
-    --max-tokens 100 \
-    --seed 123
+    --top-k 50
 ```
+
+Os comandos acima reproduzem a configuração utilizada na comparação experimental entre os modelos:
+
+- Temperature: 1.0.
+- Top-k: 50.
+- Top-p: 1.0.
+- Máximo de novos tokens: 100.
+- Seed: 123.
+
+Como os demais parâmetros já possuem os valores padrão desejados, é necessário informar apenas o Top-k de 50.
 
 ### Exemplos de estratégias de decodificação
 
@@ -666,8 +639,6 @@ Valores menores favorecem tokens mais prováveis, enquanto valores maiores aumen
 !python evaluate.py \
     --modo generate \
     --modelo vanilla \
-    --tokenizer meu_tokenizador/tokenizer.json \
-    --checkpoint checkpoints/vanilla_otimizado_final.pt \
     --prompt "Nos últimos anos," \
     --temperature 0.5
 ```
@@ -680,8 +651,6 @@ Restringe a seleção aos k tokens com maior pontuação.
 !python evaluate.py \
     --modo generate \
     --modelo vanilla \
-    --tokenizer meu_tokenizador/tokenizer.json \
-    --checkpoint checkpoints/vanilla_otimizado_final.pt \
     --prompt "Nos últimos anos," \
     --top-k 50
 ```
@@ -694,8 +663,6 @@ Seleciona dinamicamente um conjunto de tokens candidatos com base na probabilida
 !python evaluate.py \
     --modo generate \
     --modelo vanilla \
-    --tokenizer meu_tokenizador/tokenizer.json \
-    --checkpoint checkpoints/vanilla_otimizado_final.pt \
     --prompt "Nos últimos anos," \
     --top-p 0.9
 ```
@@ -708,13 +675,10 @@ As estratégias também podem ser utilizadas em conjunto.
 !python evaluate.py \
     --modo generate \
     --modelo rmsnorm \
-    --tokenizer meu_tokenizador/tokenizer.json \
-    --checkpoint checkpoints/rmsnorm_otimizado_final.pt \
     --prompt "No contexto brasileiro," \
     --temperature 0.8 \
     --top-k 50 \
-    --top-p 0.9 \
-    --max-tokens 100
+    --top-p 0.9
 ```
 
 ### Prompts utilizados nos experimentos
