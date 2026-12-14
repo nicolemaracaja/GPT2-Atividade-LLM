@@ -946,11 +946,6 @@ Os resultados fornecem evidências preliminares de que a RMSNorm pode representa
 
 - VASWANI, Ashish et al. **Attention Is All You Need**. Advances in Neural Information Processing Systems, 2017. Disponível em: [arXiv:1706.03762](https://arxiv.org/abs/1706.03762).
 
-- RADFORD, Alec et al. **Language Models are Unsupervised Multitask Learners**. OpenAI, 2019.
-
-- HUGGING FACE. [Tokenizers Documentation](https://huggingface.co/docs/tokenizers/).
-
-- PYTORCH. [PyTorch Documentation](https://pytorch.org/docs/stable/).
 
 ---
 
