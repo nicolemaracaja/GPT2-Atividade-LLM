@@ -1,0 +1,80 @@
+{
+    "seed": 123,
+    "architecture": {
+        "vocab_size": 16000,
+        "context_length": 256,
+        "emb_dim": 256,
+        "n_heads": 4,
+        "n_layers": 4,
+        "drop_rate": 0.1,
+        "qkv_bias": false
+    },
+    "tokenizer": {
+        "type": "Byte-Level BPE",
+        "vocab_size": 16000,
+        "min_frequency": 2,
+        "add_prefix_space": false,
+        "special_token": "<|endoftext|>",
+        "eot_id": 0,
+        "trained_on": "train.txt"
+    },
+    "training": {
+        "epochs": 1,
+        "batch_size": 128,
+        "total_steps": 837,
+        "total_tokens": 27426816,
+        "stride": 256,
+        "optimizer": "AdamW",
+        "weight_decay": 0.1,
+        "weight_decay_only_matrices": true,
+        "initial_lr": 3e-05,
+        "max_lr": 0.001,
+        "min_lr": 1e-06,
+        "warmup_fraction": 0.05,
+        "warmup_steps": 41,
+        "lr_schedule": "linear_warmup_cosine_decay",
+        "gradient_clipping": 1.0,
+        "gradient_clipping_after_warmup": true,
+        "mixed_precision": "fp16",
+        "grad_scaler": true,
+        "checkpoint_frequency": 200
+    },
+    "evaluation": {
+        "eval_frequency": 83,
+        "eval_batches": 5,
+        "metrics": [
+            "loss",
+            "perplexity",
+            "bits_per_byte",
+            "tokens_per_second",
+            "peak_memory",
+            "training_time"
+        ]
+    },
+    "generation": {
+        "seed": 123,
+        "max_new_tokens": 100,
+        "temperature": 1.0,
+        "top_k": 50,
+        "prompts": [
+            "Nos últimos anos,",
+            "Este trabalho tem como objetivo",
+            "No contexto brasileiro,"
+        ]
+    },
+    "experiments": {
+        "vanilla": {
+            "name": "vanilla_otimizado",
+            "normalization": "LayerNorm",
+            "checkpoint": "vanilla_otimizado_final.pt",
+            "parameters": 11414016
+        },
+        "rmsnorm": {
+            "name": "rmsnorm_otimizado",
+            "normalization": "RMSNorm",
+            "epsilon": 1e-05,
+            "checkpoint": "rmsnorm_otimizado_final.pt",
+            "parameters": 11411712
+        }
+    }
+}
